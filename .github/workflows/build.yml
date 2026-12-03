@@ -12,22 +12,26 @@ jobs:
       
       - run: npm install
       
-      # 1. Tambahkan Android dulu
+      # 1. Tambahkan Android
       - run: npx cap add android
       
-      # 2. TRIK: Paksa SDK jadi 35 (biar gak error)
+      # 2. Trik Paksa SDK 35 (yang tadi)
       - name: Fix SDK Version
         run: sed -i 's/compileSdkVersion = 34/compileSdkVersion = 35/g; s/targetSdkVersion = 34/targetSdkVersion = 35/g' android/variables.gradle
       
-      # 3. Sinkronisasi Capacitor
+      # 3. UPDATE GRADLE (Ini yang baru!)
+      - name: Update Gradle Version
+        run: sed -i 's/gradle-8.2.1/gradle-8.7/g' android/gradle/wrapper/gradle-wrapper.properties
+      
+      # 4. Sinkronisasi Capacitor
       - run: npx cap sync android
       
-      # 4. Generate aset (ikon) SEKALI saja
+      # 5. Generate aset
       - run: npx capacitor-assets generate --android
       
-      # 5. Build APK
+      # 6. Build APK
       - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       
-      # 6. Upload APK
+      # 7. Upload APK
       - uses: actions/upload-artifact@v4
         with: {name: osis-absensi-apk, path: android/app/build/outputs/apk/debug/app-debug.apk}
