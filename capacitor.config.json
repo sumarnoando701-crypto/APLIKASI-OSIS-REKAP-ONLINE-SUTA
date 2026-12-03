@@ -1,1 +1,31 @@
-{"appId":"com.osis.absensi","appName":"OSIS Absensi","webDir":"www","server":{"url":"https://osis.andoganteng.my.id","cleartext":true,"androidScheme":"https"}}
+{
+  "appId": "com.osis.absensi",
+  "appName": "OSIS Absensi",
+  "webDir": "www",
+  "server": {
+    "url": "https://osis.andoganteng.my.id",
+    "cleartext": true,
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_osis",
+      "iconColor": "#10B981",
+      "sound": "default"
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false
+    },
+    "AppUpdate": {
+      "baseUrl": "https://osis.andoganteng.my.id",
+      "androidPackage": "com.osis.absensi"
+    }
+  }
+}
