@@ -24,11 +24,12 @@ jobs:
       # 1. Tambahkan platform Android
       - run: npx cap add android
 
-      # 2. Paksa SDK 35
+      # 2. Paksa SDK 35 dan minSdk 23
       - name: Fix SDK Version
         run: |
           sed -i 's/compileSdkVersion = 34/compileSdkVersion = 35/g' android/variables.gradle
           sed -i 's/targetSdkVersion = 34/targetSdkVersion = 35/g' android/variables.gradle
+          sed -i 's/minSdkVersion = 22/minSdkVersion = 23/g' android/variables.gradle
 
       # 3. Update Gradle ke 8.7 (kompatibel dengan AGP 8.6.0)
       - name: Update Gradle Version
