@@ -11,17 +11,21 @@ jobs:
         with: {distribution: temurin, java-version: 17}
       
       - run: npm install
+      
+      # 1. Tambahkan Android
       - run: npx cap add android
       
-      # (Trik SDK 35 DIHAPUS)
+      # 2. Paksa SDK 35 (Kembali kita pakai, karena library butuh ini)
+      - name: Fix SDK Version
+        run: sed -i 's/compileSdkVersion = 34/compileSdkVersion = 35/g; s/targetSdkVersion = 34/targetSdkVersion = 35/g' android/variables.gradle
       
-      # Tetap update Gradle ke 8.7 (tadi udah berhasil)
+      # 3. Update Gradle ke 8.7
       - name: Update Gradle Version
         run: sed -i 's/gradle-8.2.1/gradle-8.7/g' android/gradle/wrapper/gradle-wrapper.properties
       
-      # Tetap update AGP ke 8.3.0 (tadi udah berhasil)
+      # 4. Update AGP ke 8.4.0 (INI KUNCI UTAMANYA)
       - name: Update Android Gradle Plugin
-        run: sed -i 's/com.android.tools.build:gradle:8.2.1/com.android.tools.build:gradle:8.3.0/g' android/build.gradle
+        run: sed -i 's/com.android.tools.build:gradle:8.2.1/com.android.tools.build:gradle:8.4.0/g' android/build.gradle
       
       - run: npx cap sync android
       - run: npx capacitor-assets generate --android
